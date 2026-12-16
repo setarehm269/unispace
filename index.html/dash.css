@@ -1,0 +1,908 @@
+/* ==========================================
+   UNISPACE - COMPLETE CSS
+   Colors: Cream, Olive Green, Burgundy
+========================================== */
+
+/* ===== COLORS ===== */
+
+:root {
+    --cream: #F4EFE6;
+    --beige: #D9D0BD;
+    --olive: #596B50;
+    --burgundy: #722F40;
+    --dark: #292C27;
+    --border: #E5DFD5;
+    --white: #FFFFFF;
+    --muted: #777777;
+}
+
+/* ===== RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    background-color: var(--burgundy);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--olive);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--burgundy);
+    outline-offset: 3px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.secondary {
+    background-color: var(--beige);
+    color: var(--dark);
+}
+
+.secondary:hover {
+    background-color: #C8BEAA;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    width: 250px;
+    flex: 0 0 250px;
+    background-color: var(--olive);
+    color: white;
+    padding: 32px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    margin-bottom: 50px;
+    color: white;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--cream);
+    color: var(--olive);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 40px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 60px 50px;
+}
+
+.page {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ===== COMMON HEADINGS ===== */
+
+.subtitle {
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-header,
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 42px;
+}
+
+.welcome-header h1,
+.page-heading h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin-bottom: 12px;
+}
+
+.welcome-header p,
+.page-heading p {
+    color: var(--muted);
+}
+
+.welcome-header .subtitle,
+.page-heading .subtitle {
+    color: var(--burgundy);
+}
+
+.today-date {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.profile {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--burgundy);
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+}
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.card,
+.panel,
+.form-card,
+.subject-card,
+.note-card,
+.focus-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.card {
+    padding: 28px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card h2 {
+    color: var(--olive);
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.card span {
+    color: var(--burgundy);
+    font-size: 12px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.panel {
+    padding: 30px;
+    min-width: 0;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.panel-header h2 {
+    font-size: 20px;
+}
+
+/* ===== DASHBOARD TASKS ===== */
+
+#task-list {
+    list-style: none;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#task-list li span {
+    overflow-wrap: anywhere;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--olive);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* ===== TODAY'S COURSES ===== */
+
+#today-courses {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.course {
+    background-color: var(--cream);
+    border-left: 4px solid var(--olive);
+    border-radius: 7px;
+    padding: 15px;
+}
+
+.course span {
+    color: var(--burgundy);
+    font-size: 12px;
+}
+
+.course h3 {
+    margin: 9px 0;
+    font-size: 16px;
+}
+
+.course p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   FORMS
+========================================== */
+
+.form-card {
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.form-card h2 {
+    color: var(--olive);
+    margin-bottom: 24px;
+    font-size: 21px;
+}
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.form-card label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+
+    background-color: #FDFBF8;
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    color: var(--dark);
+}
+
+.form-card textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* ==========================================
+   TASKS PAGE
+========================================== */
+
+.task-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.filter-btn {
+    background-color: white;
+    color: var(--olive);
+    border: 1px solid var(--beige);
+}
+
+.filter-btn.selected,
+.filter-btn:hover {
+    background-color: var(--olive);
+    color: white;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.task-item {
+    background-color: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.task-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.task-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.task-item.completed h3 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item.overdue {
+    border-left: 5px solid var(--burgundy);
+}
+
+.delete-btn,
+.delete-subject,
+.delete-note,
+.schedule-delete {
+    background-color: var(--burgundy);
+    flex-shrink: 0;
+}
+
+.empty-message {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ==========================================
+   WEEKLY SCHEDULE
+========================================== */
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.day-column {
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px;
+    min-width: 0;
+    min-height: 250px;
+}
+
+.day-column h3 {
+    text-align: center;
+    color: var(--olive);
+    font-size: 16px;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.day-courses {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.schedule-course {
+    background-color: var(--cream);
+    border-left: 4px solid var(--olive);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+.schedule-course h4 {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.course-time {
+    font-size: 12px;
+    color: var(--burgundy);
+}
+
+.room {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.no-course {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 15px;
+}
+
+.schedule-delete {
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+/* ==========================================
+   SUBJECTS PAGE
+========================================== */
+
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.subject-card {
+    padding: 25px;
+    min-width: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.subject-color {
+    height: 8px;
+    width: 50px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.subject-card h3 {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.subject-actions,
+.note-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.open-subject,
+.edit-note {
+    background-color: var(--olive);
+}
+
+/* ==========================================
+   NOTES
+========================================== */
+
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.note-card {
+    padding: 25px;
+}
+
+.note-card h3 {
+    color: var(--olive);
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.note-card p {
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-actions {
+    margin-top: 22px;
+}
+
+/* ==========================================
+   FOCUS MODE
+========================================== */
+
+.focus-container {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(240px, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.focus-card {
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.focus-modes,
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.focus-modes {
+    margin-bottom: 40px;
+}
+
+.mode-btn {
+    background-color: var(--cream);
+    color: var(--olive);
+    border: 1px solid var(--beige);
+    border-radius: 30px;
+}
+
+.mode-btn.selected-mode {
+    background-color: var(--olive);
+    color: white;
+}
+
+.timer-circle {
+    width: min(280px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            var(--olive) 0%,
+            var(--border) 0%
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 40px;
+}
+
+.timer-inner {
+    width: 85%;
+    height: 85%;
+    background-color: white;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#timer-label {
+    color: var(--burgundy);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+#timer-display {
+    font-size: clamp(38px, 5vw, 60px);
+    margin-bottom: 12px;
+}
+
+#timer-status {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#start-timer {
+    background-color: var(--olive);
+}
+
+.focus-statistics {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.focus-message {
+    background-color: var(--olive);
+    color: white;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.focus-message h3 {
+    margin-bottom: 15px;
+}
+
+.focus-message p {
+    line-height: 1.8;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+/* Smaller desktops and tablets */
+
+@media (max-width: 1100px) {
+
+    .schedule-grid,
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .focus-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding: 45px 35px;
+    }
+
+    .stats,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex: none;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .welcome-header,
+    .page-heading,
+    .notes-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schedule-grid,
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .day-column {
+        min-height: 120px;
+    }
+
+    .panel,
+    .form-card,
+    .focus-card {
+        padding: 22px;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+    }
+
+    .timer-circle {
+        width: min(230px, 100%);
+    }
+}
+/* PROFILE BUTTON */
+
+.profile {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #722F40;
+    color: white;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* PROFILE WINDOW */
+
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 1000;
+}
+
+.profile-box {
+    background: #FFFFFF;
+    width: min(420px, 100%);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.profile-box h2 {
+    color: #596B50;
+    margin-bottom: 12px;
+}
+
+.profile-box p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.profile-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-box label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D9D0BD;
+    border-radius: 8px;
+    background: #FDFBF8;
+}
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-overlay.hidden {
+    display: none !important;
+}
