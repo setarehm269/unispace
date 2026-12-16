@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniSpace | Student Dashboard</title>
+
+    <link rel="stylesheet" href="dash.css">
+    <script src="dash.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========== SIDEBAR ========== -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">UniSpace.</h2>
+
+        <nav>
+            <a href="#" id="dashboard-link" class="active">
+                ⌂ Tableau de bord
+            </a>
+
+            <a href="#" id="tasks-link">
+                ✓ Mes tâches
+            </a>
+
+            <a href="#" id="schedule-link">
+             <span class="nav-icon">▦</span>
+             Emploi du temps
+            </a>
+
+            <a href="#" id="subjects-link">
+                ▤ Mes cours
+            </a>
+
+            <a href="#" id="focus-link">
+                ◷ Focus Mode
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Made for students ♡
+        </div>
+
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+
+    <main class="main-content">
+
+        <!-- ========== DASHBOARD ========== -->
+
+        <section id="dashboard-page" class="page">
+
+            <header class="welcome-header">
+
+                <div>
+                    <p class="subtitle">YOUR STUDENT SPACE</p>
+
+                    <h1>Bonjour,Setareh 👋</h1>
+
+                    <p>
+                        Organise ta journée et atteins tes objectifs.
+                    </p>
+
+                    <p id="today-date" class="today-date"></p>
+                </div>
+
+                <div class="profile">SK</div>
+
+
+            </header>
+
+            <!-- STATISTICS -->
+
+            <section class="stats">
+
+                <div class="card">
+                    <p>Tâches à faire</p>
+                    <h2 id="task-count">0</h2>
+                    <span>À terminer</span>
+                </div>
+
+                <div class="card">
+                    <p>Cours aujourd'hui</p>
+                    <h2 id="today-courses-count">0</h2>
+                    <span>Dans ton planning</span>
+                </div>
+
+                <div class="card">
+                    <p>Temps de concentration</p>
+                    <h2 id="dashboard-focus-total">0h 0m</h2>
+                    <span>Aujourd'hui</span>
+                </div>
+
+            </section>
+
+            <!-- DASHBOARD PANELS -->
+
+            <section class="dashboard-grid">
+
+                <!-- TASKS PANEL -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Mes tâches</h2>
+
+                        <button type="button" id="add-task">
+                            + Ajouter
+                        </button>
+                    </div>
+
+                    <ul id="task-list"></ul>
+
+                </div>
+
+                <!-- TODAY'S PLANNING -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <h2>Planning du jour</h2>
+                    </div>
+
+                    <div id="today-courses"></div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ========== TASKS PAGE ========== -->
+
+        <section id="tasks-page" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="subtitle">STAY ORGANIZED</p>
+                    <h1>Mes tâches</h1>
+
+                    <p>
+                        Organise tes devoirs et tes projets.
+                    </p>
+                </div>
+
+                <button type="button" id="new-task-btn">
+                    + Nouvelle tâche
+                </button>
+
+            </div>
+
+            <!-- ADD TASK FORM -->
+
+            <div id="task-form" class="form-card hidden">
+
+                <h2>Ajouter une tâche</h2>
+
+                <form id="new-task-form">
+
+                    <label for="task-title">
+                        Nom de la tâche
+                    </label>
+
+                    <input
+                        type="text"
+                        id="task-title"
+                        placeholder="Ex: Réviser les mathématiques"
+                        maxlength="120"
+                        required
+                    >
+
+                    <label for="task-subject">
+                        Matière
+                    </label>
+
+                    <select id="task-subject">
+                        <option>Mathématiques</option>
+                        <option>Informatique</option>
+                        <option>Électronique</option>
+                        <option>Physique</option>
+                        <option>Autre</option>
+                    </select>
+
+                    <label for="task-date">
+                        Date limite
+                    </label>
+
+                    <input
+                        type="date"
+                        id="task-date"
+                        required
+                    >
+
+                    <div class="form-buttons">
+
+                        <button type="submit">
+                            Enregistrer
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-task"
+                            class="secondary"
+                        >
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- TASK FILTERS -->
+
+            <div class="task-filters">
+
+                <button
+                    type="button"
+                    class="filter-btn selected"
+                    data-filter="all"
+                >
+                    Toutes
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="pending"
+                >
+                    À faire
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="completed"
+                >
+                    Terminées
+                </button>
+
+            </div>
+
+            <div id="all-tasks" class="stack"></div>
+
+        </section>
+
+        <!-- ========== SCHEDULE PAGE ========== -->
+
+        <section id="schedule-page" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="subtitle">PLAN YOUR WEEK</p>
+
+                    <h1>Emploi du temps</h1>
+
+                    <p>
+                        Organise tes cours tout au long de la semaine.
+                    </p>
+                </div>
+
+                <button type="button" id="new-course-btn">
+                    + Ajouter un cours
+                </button>
+
+            </div>
+
+            <!-- ADD COURSE FORM -->
+
+            <div id="course-form" class="form-card hidden">
+
+                <h2>Ajouter un cours</h2>
+
+                <form id="new-course-form">
+
+                    <label for="course-name">
+                        Nom du cours
+                    </label>
+
+                    <input
+                        type="text"
+                        id="course-name"
+                        placeholder="Ex: Mathématiques"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="course-day">
+                        Jour
+                    </label>
+
+                    <select id="course-day">
+                        <option>Lundi</option>
+                        <option>Mardi</option>
+                        <option>Mercredi</option>
+                        <option>Jeudi</option>
+                        <option>Vendredi</option>
+                    </select>
+
+                    <label for="course-start">
+                        Heure de début
+                    </label>
+
+                    <select id="course-start" required>
+                        <option value="">
+                            Choisir une heure
+                        </option>
+                    </select>
+
+                    <label for="course-end">
+                        Heure de fin
+                    </label>
+
+                    <select id="course-end" required>
+                        <option value="">
+                            Choisir une heure
+                        </option>
+                    </select>
+
+                    <label for="course-room">
+                        Salle
+                    </label>
+
+                    <input
+                        type="text"
+                        id="course-room"
+                        placeholder="Ex: A204"
+                        maxlength="50"
+                        required
+                    >
+
+                    <div class="form-buttons">
+
+                        <button type="submit">
+                            Enregistrer
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-course"
+                            class="secondary"
+                        >
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- WEEKLY SCHEDULE -->
+
+            <div id="schedule-grid" class="schedule-grid">
+
+                <div class="day-column" data-day="Lundi">
+                    <h3>Lundi</h3>
+                    <div class="day-courses"></div>
+                </div>
+
+                <div class="day-column" data-day="Mardi">
+                    <h3>Mardi</h3>
+                    <div class="day-courses"></div>
+                </div>
+
+                <div class="day-column" data-day="Mercredi">
+                    <h3>Mercredi</h3>
+                    <div class="day-courses"></div>
+                </div>
+
+                <div class="day-column" data-day="Jeudi">
+                    <h3>Jeudi</h3>
+                    <div class="day-courses"></div>
+                </div>
+
+                <div class="day-column" data-day="Vendredi">
+                    <h3>Vendredi</h3>
+                    <div class="day-courses"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========== SUBJECTS PAGE ========== -->
+
+        <section id="subjects-page" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="subtitle">YOUR LEARNING SPACE</p>
+
+                    <h1>Mes cours</h1>
+
+                    <p>
+                        Retrouve tes matières et organise tes notes.
+                    </p>
+                </div>
+
+                <button type="button" id="new-subject-btn">
+                    + Ajouter une matière
+                </button>
+
+            </div>
+
+            <!-- ADD SUBJECT FORM -->
+
+            <div id="subject-form" class="form-card hidden">
+
+                <h2>Ajouter une matière</h2>
+
+                <form id="new-subject-form">
+
+                    <label for="subject-name">
+                        Nom de la matière
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject-name"
+                        placeholder="Ex: Physique"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="subject-color">
+                        Couleur
+                    </label>
+
+                    <select id="subject-color">
+                        <option value="#596B50">Vert olive</option>
+                        <option value="#722F40">Bordeaux</option>
+                        <option value="#B68A56">Beige doré</option>
+                        <option value="#657B91">Bleu gris</option>
+                    </select>
+
+                    <div class="form-buttons">
+
+                        <button type="submit">
+                            Enregistrer
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-subject"
+                            class="secondary"
+                        >
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- SUBJECT CARDS -->
+
+            <div id="subjects-grid" class="subjects-grid"></div>
+
+            <!-- NOTES SECTION -->
+
+            <section id="notes-section" class="hidden">
+
+                <div class="notes-header">
+
+                    <h2 id="notes-subject-title"></h2>
+
+                    <button type="button" id="back-to-subjects">
+                        ← Retour
+                    </button>
+
+                </div>
+
+                <!-- NOTE FORM -->
+
+                <div class="form-card">
+
+                    <h2>Mes notes</h2>
+
+                    <form id="new-note-form">
+
+                        <label for="note-title">
+                            Titre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="note-title"
+                            placeholder="Ex: Chapitre 1"
+                            maxlength="150"
+                            required
+                        >
+
+                        <label for="note-content">
+                            Contenu
+                        </label>
+
+                        <textarea
+                            id="note-content"
+                            rows="6"
+                            placeholder="Écris tes notes ici..."
+                            required
+                        ></textarea>
+
+                        <div class="form-buttons">
+
+                            <button type="submit" id="save-note-btn">
+                                Enregistrer la note
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancel-note-edit"
+                                class="secondary hidden"
+                            >
+                                Annuler la modification
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- SAVED NOTES -->
+
+                <div id="notes-list" class="stack"></div>
+
+            </section>
+
+        </section>
+
+        <!-- ========== FOCUS MODE ========== -->
+
+        <section id="focus-page" class="page hidden">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="subtitle">STAY FOCUSED</p>
+
+                    <h1>Focus Mode</h1>
+
+                    <p>
+                        Un moment pour toi, un pas vers tes objectifs.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="focus-container">
+
+                <!-- TIMER CARD -->
+
+                <div class="focus-card">
+
+                    <div class="focus-modes">
+
+                        <button
+                            type="button"
+                            id="study-mode"
+                            class="mode-btn selected-mode"
+                        >
+                            🍃 Concentration
+                        </button>
+
+                        <button
+                            type="button"
+                            id="break-mode"
+                            class="mode-btn"
+                        >
+                            ☕ Pause
+                        </button>
+
+                    </div>
+
+                    <!-- CIRCULAR TIMER -->
+
+                    <div id="timer-circle" class="timer-circle">
+
+                        <div class="timer-inner">
+
+                            <p id="timer-label">
+                                FOCUS TIME
+                            </p>
+
+                            <h2 id="timer-display">
+                                25:00
+                            </h2>
+
+                            <p id="timer-status">
+                                Prête à commencer ?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TIMER CONTROLS -->
+
+                    <div class="timer-controls">
+
+                        <button type="button" id="start-timer">
+                            ▶ Commencer
+                        </button>
+
+                        <button type="button" id="pause-timer">
+                            ⏸ Pause
+                        </button>
+
+                        <button
+                            type="button"
+                            id="reset-timer"
+                            class="secondary"
+                        >
+                            ↻ Réinitialiser
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- FOCUS STATISTICS -->
+
+                <div class="focus-statistics">
+
+                    <div class="card">
+
+                        <p>Sessions terminées</p>
+
+                        <h2 id="sessions-count">0</h2>
+
+                        <span>Aujourd'hui</span>
+
+                    </div>
+
+                    <div class="card">
+
+                        <p>Temps de concentration</p>
+
+                        <h2 id="focus-total">0 min</h2>
+
+                        <span>Aujourd'hui</span>
+
+                    </div>
+
+                    <div class="focus-message">
+
+                        <h3>🌿 Petit rappel</h3>
+
+                        <p>
+                            Chaque minute de concentration
+                            te rapproche de tes objectifs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+<!-- PROFILE MODAL -->
+
+<div id="profile-modal" class="profile-overlay hidden">
+
+    <div class="profile-box">
+
+        <h2>Mon profil</h2>
+
+        <p>Personnalise ton espace étudiant.</p>
+
+        <form id="profile-form" autocomplete="off">
+
+            <label for="profile-firstname">Prénom</label>
+
+            <input
+             type="text"
+             id="profile-firstname"
+             name="student_firstname"
+             placeholder="Ton prénom"
+              autocomplete="off"
+             required
+             >
+
+            <label for="profile-lastname">Nom</label>
+
+            <input
+             type="text"
+             id="profile-lastname"
+             name="student_lastname"
+             placeholder="Ton nom"
+             autocomplete="off"
+             required
+             >
+
+            <div class="form-buttons">
+
+                <button type="submit">
+                    Enregistrer
+                </button>
+
+                <button type="button" id="close-profile"
+                        class="secondary">
+                    Annuler
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+    </main>
+    <!-- END MAIN CONTENT -->
+
+</div>
+<!-- END CONTAINER -->
+
+</body>
+</html>
